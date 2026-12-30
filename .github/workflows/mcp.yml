@@ -7,9 +7,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - run: unzip -q PencilForge-source.zip -d src
       - run: npm ci
-        working-directory: mcp
+        working-directory: src/RuForma-Studio-1.0.30/mcp
       - run: mcp/node_modules/.bin/wrangler deploy --config wrangler.jsonc
+        working-directory: src/RuForma-Studio-1.0.30
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
